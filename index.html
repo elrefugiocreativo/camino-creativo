@@ -75,10 +75,6 @@
 
   /* nube de pensamiento */
   .nube-wrap{position:relative;margin:18px 0 24px;max-width:540px}
-  .nube-burbujas{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-left:calc(var(--cola,44px) - 8px);margin-bottom:4px;transition:padding-left 1.1s}
-  .nube-burbujas span{display:block;border-radius:50%;background:#FAF7F0;border:1.5px solid rgba(30,30,30,.45)}
-  .nube-burbujas .b1{width:8px;height:8px;margin-left:6px}
-  .nube-burbujas .b2{width:13px;height:13px;margin-left:1px}
   .nube{
     position:relative;
     background:#FAF7F0;
@@ -173,10 +169,7 @@
     </div>
   </div>
 
-    <div class="nube-burbujas" aria-hidden="true">
-      <span class="b1"></span>
-      <span class="b2"></span>
-    </div>
+  <div class="nube-wrap" id="nube-wrap">
     <div class="nube" id="nube"></div>
   </div>
 
@@ -312,8 +305,6 @@ function moverGuia(i){
   const k = box.width / vb.width;
   guia.classList.remove('quieto');
   guia.style.left = (p.x*k)+'px'; guia.style.top = (p.y*k)+'px';
-  const wrap = $('#nube-wrap');
-  wrap.style.setProperty('--cola', Math.min(Math.max(p.x*k,24), wrap.offsetWidth-36)+'px');
   clearTimeout(moverGuia.t); moverGuia.t = setTimeout(()=>guia.classList.add('quieto'),1150);
   document.querySelectorAll('.parada').forEach(c=>c.classList.toggle('ok', +c.dataset.i < i));
   const len = L*i/(N+1);
