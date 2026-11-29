@@ -5,6 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El Test del Camino Creativo · El Refugio</title>
 <meta name="description" content="Descubre en qué punto del camino creativo estás hoy y qué clases de El Refugio pueden acompañarte.">
+
+<!-- Vista previa al compartir el enlace (Open Graph / WhatsApp / Redes) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://elrefugiocreativo.github.io/camino-creativo/">
+<meta property="og:title" content="¿En qué punto del Camino Creativo estás? · El Refugio">
+<meta property="og:description" content="Toma el test para descubrir en qué etapa de tu proceso creativo estás hoy y qué clases de El Refugio pueden acompañarte.">
+<meta property="og:image" content="https://elrefugiocreativo.github.io/camino-creativo/img/pato.png">
+<meta property="og:image:alt" content="El Test del Camino Creativo · El Refugio">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="¿En qué punto del Camino Creativo estás? · El Refugio">
+<meta name="twitter:description" content="Toma el test para descubrir en qué etapa de tu proceso creativo estás hoy y qué clases de El Refugio pueden acompañarte.">
+<meta name="twitter:image" content="https://elrefugiocreativo.github.io/camino-creativo/img/pato.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,10 +31,22 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
-  body{background:var(--bg);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.58;transition:background-color .9s ease;-webkit-font-smoothing:antialiased}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.45 0 0 0 0 0.4 0 0 0 .18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-  .app{max-width:720px;margin:0 auto;padding:28px 18px 60px;position:relative}
+  body{
+    background:var(--bg);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.58;
+    transition:background-color .9s ease;-webkit-font-smoothing:antialiased;position:relative;
+  }
+  /* Textura orgánica de papel y grano que se mezcla con el color de cada etapa */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
+    opacity:.52;mix-blend-mode:multiply;
+    background-image:
+      radial-gradient(rgba(30,30,30,.08) 1px, transparent 0),
+      radial-gradient(rgba(90,72,54,.07) 1px, transparent 0),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.30 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:19px 19px, 31px 31px, 220px 220px;
+    background-position:0 0, 11px 15px, 0 0;
+  }
+  .app{max-width:720px;margin:0 auto;padding:28px 18px 60px;position:relative;z-index:2}
   header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
   header.top.oculto{display:none}
   .marca-wrap{display:inline-flex;align-items:center;gap:8px}
@@ -357,7 +382,7 @@ function resultado(){
       <div class="sello"><span class="casa">🏠</span>${esc(r.nombre)}</div>
     </div>
     <div class="diag">${r.diag.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
-    <div class="seccion">Las herramientas que tenemos para ti en El Refugio</div>
+    <div class="seccion">Te recomendamos que inicies por aquí para avanzar en tu camino creativo</div>
     <div class="clases">${r.clases.map(c=>`
       <a class="clase" href="${PATREON+c.link}" target="_blank" rel="noopener">
         <img src="img/${c.img}.jpg" alt="Miniatura de la clase ${esc(c.titulo)}" loading="lazy">
