@@ -35,16 +35,17 @@
     background:var(--bg);color:var(--tinta);font-family:var(--texto);font-size:17px;line-height:1.58;
     transition:background-color .9s ease;-webkit-font-smoothing:antialiased;position:relative;
   }
-  /* Textura orgánica de papel y grano que se mezcla con el color de cada etapa */
+  /* Textura marcada de papel y grano sobre el color de cada etapa */
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
-    opacity:.52;mix-blend-mode:multiply;
+    opacity:.78;mix-blend-mode:multiply;
     background-image:
-      radial-gradient(rgba(30,30,30,.08) 1px, transparent 0),
-      radial-gradient(rgba(90,72,54,.07) 1px, transparent 0),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.30 0 0 0 .34 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size:19px 19px, 31px 31px, 220px 220px;
-    background-position:0 0, 11px 15px, 0 0;
+      radial-gradient(rgba(30,24,18,.18) 1.15px, transparent 1.25px),
+      radial-gradient(rgba(55,42,30,.15) 1px, transparent 1.15px),
+      repeating-linear-gradient(28deg, rgba(30,24,18,.045) 0 1px, transparent 1px 6px),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.22 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 .68 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:14px 14px, 23px 23px, 48px 48px, 220px 220px;
+    background-position:0 0, 8px 11px, 0 0, 0 0;
   }
   .app{max-width:720px;margin:0 auto;padding:28px 18px 60px;position:relative;z-index:2}
   header.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
@@ -94,7 +95,7 @@
   .opciones{display:grid;gap:12px}
   .op{
     font:inherit;text-align:left;cursor:pointer;
-    background:rgba(255,255,255,.78);
+    background:rgba(255,255,255,.82);
     border:1px solid rgba(30,30,30,.14);
     border-radius:16px;padding:16px 18px;min-height:56px;color:var(--tinta);
     box-shadow:0 6px 16px -12px rgba(30,30,30,.25);
